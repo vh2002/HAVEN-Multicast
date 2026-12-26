@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a reproducible problem with the service or installer
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues use SECURITY.md. Keep credentials, actual addresses,
+        network names, device identifiers, screenshots and raw logs private.
+  - type: input
+    id: version
+    attributes:
+      label: HAVEN version or commit
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Platform, OS and Python versions
+      description: Model or general platform only. Remove all identifiers.
+    validations:
+      required: true
+  - type: dropdown
+    id: event
+    attributes:
+      label: When did this happen?
+      options:
+        - Temporary trial
+        - Installation
+        - Discovery or unicast response
+        - Service restart
+        - Normal reboot
+        - Console firmware upgrade
+        - Network application update
+        - Restore or uninstall
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps, expected behavior and actual behavior
+      description: Use fictional addresses and bridge names. Describe route presence, TTL and response separately.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed private information and proprietary material.
+          required: true

@@ -86,5 +86,10 @@ if ip -4 mroute show | grep -q 'br100.*br110'; then
     echo 'Route remained after shutdown'
     exit 1
 fi
-echo 'Kernel forwarding, source filter, TTL, return path, conflict and teardown passed.'
+python3 -I -B -u haven_multicast.py routes.example.json --seconds 2
+if ip -4 mroute show | grep -q 'br100.*br110'; then
+    echo 'Route remained after the trial expired'
+    exit 1
+fi
+echo 'Kernel forwarding, source filter, TTL, return path, conflict, timeout and teardown passed.'
 LAB
