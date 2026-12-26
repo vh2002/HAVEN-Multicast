@@ -5,6 +5,7 @@ test:
 	python3 -B -m unittest discover -s tests -v
 	sh -n install.sh
 	sh -n tests/network.sh
+	sh -n tests/installer.sh
 
 verify: test
 	$(CC) -std=c11 -Wall -Werror -fsyntax-only tests/abi.c
